@@ -1,27 +1,27 @@
 # Mini Employee Database
 
-A Java-based console application for managing employee records using Core Java and the Java Collections Framework.
+A Java-based command-line application for managing employee records using Core Java and the Java Collections Framework.
 
 ## Overview
 
-The Mini Employee Database provides a simple command-line interface for viewing, searching, updating, and removing employee records.
+Mini Employee Database is a console-based application designed to perform basic employee record management operations.
 
-The application also manages basic employee reporting relationships when an employee is removed.
+The application allows users to view, search, filter, update, and remove employee records. It also maintains basic reporting relationships between employees when records are modified or removed.
 
 ## Features
 
 - View all employee records
-- Search employee records
-- Apply multiple search criteria
+- Search employee records by multiple fields
+- Apply multiple search criteria using AND logic
 - Update filtered employee records
-- Remove employees using name and ID
-- Reassign direct reports when removing an employee
+- Remove employees using employee name and ID
+- Reassign direct reports when an employee is removed
 - Maintain employee reporting relationships
-- Menu-driven command-line interface
+- Interactive menu-driven command-line interface
 
 ## Search and Filter
 
-The application supports searching using the following fields:
+Employees can be searched using the following fields:
 
 - Name
 - Age
@@ -31,7 +31,7 @@ The application supports searching using the following fields:
 
 ### String Criteria
 
-String fields support:
+The following criteria are supported for string fields:
 
 - Equals
 - Not Equals
@@ -42,7 +42,7 @@ String fields support:
 
 ### Age Criteria
 
-The Age field supports:
+The following criteria are supported for the Age field:
 
 - Greater Than
 - Less Than
@@ -50,11 +50,11 @@ The Age field supports:
 - Not Equals
 - Between
 
-Multiple criteria can be combined using AND logic.
+Multiple criteria can be combined using AND logic to refine search results.
 
 ## Update Functionality
 
-After searching for employees, the matching records can be updated.
+After filtering employee records, the application allows users to update the matching records.
 
 Supported fields:
 
@@ -64,18 +64,20 @@ Supported fields:
 - Designation
 - Reporting To
 
-Updates are applied to the currently filtered employee records.
+Updates are applied to the records returned by the current search criteria.
 
 ## Employee Removal
 
-Employees can be removed using their:
+Employees can be removed by providing:
 
 - Employee Name
 - Employee ID
 
-If the employee has direct reports, the application allows the user to provide a replacement manager.
+If the employee has direct reports, the application allows the user to specify a replacement manager.
 
 If no replacement manager is provided, the direct reports are automatically assigned to the removed employee's manager.
+
+This ensures that the reporting hierarchy remains consistent.
 
 ## Project Structure
 
@@ -88,23 +90,23 @@ MiniEmployeeDatabase/
 └── README.md
 Employee.java
 
-Contains the employee model class.
+The model class representing an employee.
 
 Responsibilities:
 
 Store employee information
 Provide getters and setters
-Display employee records
+Display employee details
 EmployeeDatabase.java
 
-Contains the core business logic.
+Contains the core business logic of the application.
 
 Responsibilities:
 
-Initialize employee data
+Initialize employee records
 Display employee records
-Search and filter records
-Update employee information
+Search and filter employees
+Update employee records
 Remove employees
 Maintain reporting relationships
 Main.java
@@ -116,7 +118,7 @@ Responsibilities:
 Start the application
 Display the main menu
 Accept user input
-Execute the selected operation
+Execute selected operations
 Technologies Used
 Java
 Core Java
@@ -129,25 +131,25 @@ Exception Handling
 Requirements
 Java Development Kit (JDK) 8 or later
 
-Check the installed Java version:
+Verify Java installation:
 
 java -version
 
-Check the Java compiler:
+Verify the Java compiler:
 
 javac -version
 Installation
 
 Clone the repository:
 
-git clone <repository-url>
+git clone https://github.com/vino469/CLI.git
 
 Navigate to the project directory:
 
-cd MiniEmployeeDatabase
+cd CLI
 Compilation
 
-Compile all Java files:
+Compile all Java source files:
 
 javac *.java
 Execution
@@ -167,48 +169,56 @@ Application Menu
 Enter your choice:
 Data Storage
 
-The application currently uses an ArrayList to store employee records.
+The application uses Java's ArrayList to store employee records.
 
-Employee data is initialized in EmployeeDatabase.java and remains available only while the application is running.
+Employee data is initialized in EmployeeDatabase.java and is maintained in memory during application execution.
 
-No external database or file storage is required.
+The current version does not use an external database or persistent file storage.
+
+Any changes made during execution will be lost when the application is closed.
 
 Limitations
-Data is stored only in memory.
-Data is reset when the application is restarted.
-No external database is currently connected.
-The application is command-line based.
-There is no authentication system.
+Data is stored only in memory
+Data is reset when the application restarts
+No external database integration
+Command-line interface only
+No authentication or authorization
+No persistent data storage
 Future Enhancements
+
+Potential improvements include:
+
 MySQL or PostgreSQL database integration
 Add Employee functionality
 Persistent data storage
-Employee authentication
+Employee authentication and authorization
 Salary management
 Employee contact information
 Sorting and pagination
 REST API integration
 Web-based user interface
+Employee reports and analytics
 Learning Objectives
 
 This project demonstrates practical implementation of:
 
+Object-Oriented Programming
 Classes and Objects
 Encapsulation
 Constructors
 Getters and Setters
-Collections
+Java Collections
 ArrayList
-Lists
+Methods
 Loops
 Conditional Statements
 Switch Statements
 Exception Handling
-Console Input
+Console Input Handling
 Searching and Filtering
 Record Updating
 Record Deletion
-Basic Employee Hierarchy Management
+Employee Hierarchy Management
 Author
 
 Vinoth Nambi
