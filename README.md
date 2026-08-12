@@ -1,184 +1,169 @@
-Mini Employee Database CLI
-Overview
+# Mini Employee Database CLI
 
-Mini Employee Database is a Java-based Command-Line Interface (CLI) application developed to manage employee records using Core Java and the Java Collections Framework.
+A lightweight Java Command-Line Interface (CLI) application for managing employee records and basic reporting relationships.
 
-The application allows users to add, view, search, update, and remove employee records through a simple menu-driven interface.
+## Overview
 
-It also manages basic employee reporting relationships when an employee is removed.
+Mini Employee Database is a console-based employee management application built with Core Java. It provides a structured way to view, search, filter, update, and remove employee records through an interactive command-line interface.
 
-Features
-Add employee records
-View all employee records
-Search employees
-Update employee information
-Remove employees
-Manage reporting relationships
-Validate user input
-Menu-driven command-line interface
-Uses Java Collections Framework
-Technologies Used
-Java
-Core Java
-Object-Oriented Programming
-Java Collections Framework
-Command-Line Interface
-CLI Application
+The application uses Java Collections for in-memory data management and implements basic employee hierarchy handling.
 
-CLI stands for Command-Line Interface.
+## Key Features
 
-This application allows users to interact with the employee database through the terminal.
+- View complete employee records
+- Search employees by multiple fields
+- Apply advanced filtering criteria
+- Combine multiple search conditions using AND logic
+- Update filtered employee records
+- Remove employees using name and ID
+- Reassign direct reports when an employee is removed
+- Maintain employee reporting relationships
+- Validate user input
+- Interactive command-line menu
 
-Example:
+## Search Capabilities
 
-=================================
-      MINI EMPLOYEE DATABASE
-=================================
+Employees can be searched using:
 
-1. Add Employee
-2. View All Employees
-3. Search Employee
-4. Update Employee
-5. Remove Employee
-6. Exit
+- Name
+- Age
+- Department
+- Designation
+- Reporting To
 
-Enter your choice:
+### Supported String Operations
 
-The user selects an option from the menu and provides the required information.
+- Equals
+- Not Equals
+- Starts With
+- Ends With
+- Contains
+- Not Contains
 
-Main Operations
-Add Employee
+### Supported Age Operations
 
-Adds a new employee to the database.
+- Greater Than
+- Less Than
+- Equals
+- Not Equals
+- Between
 
-Employee information may include:
+## Project Structure
 
-Employee ID
-Employee Name
-Designation
-Department
-Reporting Manager
-View Employees
-
-Displays all employees currently stored in the database.
-
-Search Employee
-
-Allows users to search for employees using available employee information such as ID or name.
-
-Update Employee
-
-Allows users to modify existing employee information.
-
-Remove Employee
-
-Removes an employee from the database.
-
-If other employees are reporting to the removed employee, the application updates the reporting relationship.
-
-Exit
-
-Closes the CLI application.
-
-Java Concepts Used
-Classes and Objects
-Encapsulation
-Constructors
-Methods
-Conditional Statements
-Loops
-Exception Handling
-ArrayList
-HashMap
-Java Collections Framework
-Scanner
-CRUD Operations
-Object-Oriented Programming
-CRUD Operations
-Operation	Description
-Create	Add a new employee
-Read	View and search employee records
-Update	Modify employee information
-Delete	Remove an employee
-Project Structure
+```text
 MiniEmployeeDatabase/
 │
-├── src/
-│   ├── Employee.java
-│   ├── EmployeeDatabase.java
-│   └── Main.java
-│
-├── README.md
-└── .gitignore
-How to Run
-Prerequisites
+├── Employee.java
+├── EmployeeDatabase.java
+├── Main.java
+└── README.md
+Employee.java
 
-Install Java on your system.
+Defines the employee model and manages employee attributes through encapsulation.
 
-Check the installed Java version:
+EmployeeDatabase.java
 
-java --version
+Contains the core application logic for:
 
-Check the Java compiler:
+Employee data initialization
+Record display
+Search and filtering
+Record updates
+Employee removal
+Reporting hierarchy management
+Main.java
 
-javac --version
+Provides the application entry point and manages the command-line menu and user interaction.
+
+Technology Stack
+Technology	Purpose
+Java	Application development
+Core Java	Application logic
+OOP	Code organization and design
+ArrayList	In-memory employee storage
+Scanner	Console input
+Collections Framework	Employee record management
+Requirements
+Java Development Kit (JDK) 8 or higher
+
+Verify the installation:
+
+java -version
+javac -version
+Getting Started
 Clone the Repository
-git clone <repository-url>
-
-Navigate to the project directory:
-
-cd MiniEmployeeDatabase
+git clone https://github.com/vino469/CLI.git
+Navigate to the Project
+cd CLI
 Compile
-javac src/*.java
+javac *.java
 Run
-java -cp src Main
-Example
-=================================
-      MINI EMPLOYEE DATABASE
-=================================
+java Main
+Application Menu
+==============================
+     EMPLOYEE DATABASE
+==============================
+1. View All Employees
+2. Search and Update
+3. Remove Employee
+4. Exit
+==============================
+Enter your choice:
+Data Management
 
-1. Add Employee
-2. View All Employees
-3. Search Employee
-4. Update Employee
-5. Remove Employee
-6. Exit
+Employee records are stored using:
 
-Enter your choice: 1
+ArrayList<Employee>
 
-Enter Employee ID: 101
-Enter Employee Name: Arun
-Enter Designation: Software Developer
-Enter Department: IT
+The current implementation uses in-memory storage. No external database or file system is required.
 
-Employee added successfully.
+Data changes are available only during the current application session and are reset when the application is restarted.
+
+Architecture
+
+The application follows a simple separation of responsibilities:
+
+Main.java
+    |
+    v
+EmployeeDatabase.java
+    |
+    v
+Employee.java
+Main handles application flow and user interaction.
+EmployeeDatabase handles business logic and employee operations.
+Employee represents the employee data model.
+Limitations
+In-memory data storage
+No persistent database
+Command-line interface only
+No authentication or authorization
+Employee records are initialized within the application
+Future Enhancements
+Database integration using MySQL or PostgreSQL
+Persistent employee records
+Add Employee functionality
+Authentication and authorization
+Employee salary management
+Sorting and pagination
+REST API integration
+Web-based interface
+Employee reporting and analytics
 Learning Outcomes
 
-This project demonstrates the practical use of:
+This project demonstrates practical implementation of:
 
-Core Java programming
 Object-Oriented Programming
+Encapsulation
 Java Collections
-CRUD operations
-User input handling
-Data validation
-Employee relationship management
-CLI application development
-Future Enhancements
-MySQL or PostgreSQL database integration
-Graphical User Interface
-REST API integration
-Employee authentication
-Role-based access control
-Advanced search and filtering
-CSV export functionality
-Unit testing
+ArrayList
+Input handling
+Search and filtering logic
+Record update and deletion
+Exception handling
+Basic hierarchical data management
 Author
 
-Vinoth Nambi M
+Vinoth Nambi
 
 B.Sc. Information Technology with Data Science
-
-License
-
-This project is created for educational and learning purposes.
