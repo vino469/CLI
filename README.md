@@ -1,8 +1,18 @@
 # Mini Employee Database
 
-A simple **Java Console (CLI) Employee Database Application** developed using Core Java.
+## Overview
 
-The application allows users to view employee records, search employees using multiple criteria, update matching records, and remove employees while maintaining reporting relationships.
+Mini Employee Database is a Java-based console application designed to manage employee records using Core Java.
+
+The application provides functionality to:
+
+- Display all employee records
+- Search employees using multiple criteria
+- Update employee information
+- Remove employees
+- Maintain reporting relationships between employees
+
+All employee data is stored in memory using Java collections. No external database is required.
 
 ---
 
@@ -16,34 +26,36 @@ MiniEmployeeDatabase/
 ├── Main.java
 └── README.md
 File Description
-File	Description
-Employee.java	Model class representing an employee
-EmployeeDatabase.java	Handles employee data, search, update, and removal operations
-Main.java	Provides the menu-driven console interface
-README.md	Project documentation
+File	Responsibility
+Employee.java	Represents an employee and contains employee attributes, getters, setters, and display methods
+EmployeeDatabase.java	Handles employee data, searching, filtering, updating, and removing employees
+Main.java	Provides the main menu and handles user interaction
+README.md	Contains project documentation
 Features
 1. View All Employee Records
 
-Displays all employees in a formatted table containing:
+Displays all employee records in a formatted table.
+
+The displayed information includes:
 
 Employee ID
 Name
 Age
 Department
 Designation
-Reporting Manager
-2. Search and Update Employees
+Reporting To
+2. Search and Update Records
 
-Employees can be searched using different fields:
+Employees can be searched using the following fields:
 
 Name
 Age
 Department
 Designation
 Reporting To
-String Search Criteria
+String Field Criteria
 
-For text-based fields, the following operations are supported:
+The following search operations are available for text fields:
 
 Equals
 Not Equals
@@ -51,17 +63,17 @@ Starts With
 Ends With
 Contains
 Not Contains
-Age Search Criteria
+Age Criteria
 
-For the Age field:
+The following operations are available for the Age field:
 
-Greater Than (>)
-Less Than (<)
-Equals (=)
-Not Equals (!=)
+Greater Than
+Less Than
+Equals
+Not Equals
 Between
 
-Multiple search conditions can be combined using AND logic.
+Multiple search conditions can be added. When multiple conditions are selected, they are applied using AND logic.
 
 After filtering the records, the matching employees can be updated.
 
@@ -72,34 +84,31 @@ An employee can be removed by providing:
 Employee Name
 Employee ID
 
-If the employee has direct reports, the application provides an option to assign those employees to another manager.
+If the employee has direct reports, the application allows the user to specify a replacement manager.
 
-If no replacement manager is provided, the direct reports are automatically assigned to the removed employee's manager.
+If the replacement manager is left blank, the direct reports are automatically assigned to the removed employee's manager.
 
-This helps maintain the reporting hierarchy.
+This maintains the employee reporting hierarchy.
 
 4. Exit
 
-The application can be safely closed using the Exit option from the main menu.
+The Exit option closes the application safely.
 
 Sample Employee Data
 
-The application starts with predefined employee records such as:
+The application loads the following initial employee records:
 
-ID    Name                 Age   Department
-1     Sriram               45    Management
-2     Mukund               43    HR
-3     Sebastian            39    Finance
-4     Aashritha            32    Product Management
-5     Mohammad Rafi        35    HR
-6     Anjali Kumar         29    HR
-7     Joseph               40    Finance
-8     Ramachandran         27    Product Development
-9     Abhinaya Shankar     23    Product Development
-10    Imran Khan            28    Product Testing
-
-The data is stored in memory using Java ArrayList.
-
+ID	Name	Age	Department	Designation	Reporting To
+1	Sriram	45	Management	CEO	-
+2	Mukund	43	HR	HR Manager	Sriram
+3	Sebastian	39	Finance	Finance Manager	Sriram
+4	Aashritha	32	Product Management	Dev Manager	Sriram
+5	Mohammad Rafi	35	HR	HR Lead	Mukund
+6	Anjali Kumar	29	HR	HR Associate	Mohammad Rafi
+7	Joseph	40	Finance	Finance Associate	Sebastian
+8	Ramachandran	27	Product Development	Tech Lead	Aashritha
+9	Abhinaya Shankar	23	Product Development	System Developer	Ramachandran
+10	Imran Khan	28	Product Testing	QA Lead	Ramachandran
 Technologies Used
 Java
 Core Java
@@ -107,39 +116,39 @@ Object-Oriented Programming
 ArrayList
 List
 Scanner
-Switch Statement
+Switch Statements
 Loops
 Encapsulation
 Inner Classes
 Requirements
 
-Before running the project, make sure Java Development Kit (JDK) is installed.
+The following software is required:
 
-Check the Java version:
+Java Development Kit (JDK)
+
+Verify the Java installation:
 
 java -version
 
-Check the Java compiler:
+Verify the Java compiler:
 
 javac -version
 Compilation
 
-Open the terminal inside the project folder.
-
-Compile all Java files using:
+Open a terminal in the project directory and run:
 
 javac *.java
 
-If compilation is successful, .class files will be generated.
+If there are no compilation errors, the project has been compiled successfully.
 
-Run the Application
+Running the Application
 
 Run the application using:
 
 java Main
 Main Menu
 
-The application displays:
+The application displays the following menu:
 
 ==============================
      EMPLOYEE DATABASE
@@ -150,103 +159,151 @@ The application displays:
 4. Exit
 ==============================
 Enter your choice:
-Example
-View Employees
-Enter your choice: 1
+Search Workflow
 
---- All Employee Records ---
+The search functionality follows these steps:
 
-ID    Name                 Age   Department
-1     Sriram               45    Management
-2     Mukund               43    HR
-3     Sebastian            39    Finance
-...
-Search Employees
+Select a field.
+Select the required search criteria.
+Enter the search value.
+View matching employee records.
+Add another criterion if required.
+Update the filtered records or return to the main menu.
 
-The user can select:
+Example:
+
+Select a field to search on:
 
 1. Name
 2. Age
 3. Department
 4. Designation
 5. Reporting To
+Update Workflow
 
-The application then provides appropriate search criteria based on the selected field.
+After searching and filtering employee records:
 
+Select Update Record.
+Select the field to update.
+Enter the new value.
+The update is applied to the currently filtered employee records.
+The updated records are displayed.
+The user can continue updating or exit.
+Remove Workflow
+
+To remove an employee:
+
+Select Remove Employee.
+Enter the employee name.
+Enter the employee ID.
+The application checks whether the employee has direct reports.
+If direct reports exist, provide a replacement manager.
+Leave the replacement manager blank to automatically assign the reports to the removed employee's manager.
+The employee is removed from the employee list.
 Data Storage
 
-This project does not use an external database.
+This application does not use an external database.
 
-All employee information is:
+Employee data is:
 
-Hard-coded in EmployeeDatabase.java
-Stored in an ArrayList
-Maintained only while the application is running
+Defined in EmployeeDatabase.java
+Stored using ArrayList<Employee>
+Maintained in application memory
 
-Therefore, any changes made during execution will be lost when the application is closed.
+Any changes made during execution will be lost when the application is closed.
 
-Design
+Application Architecture
 
-The project follows a simple separation of responsibilities:
+The application follows a simple three-class structure:
 
-Main.java
-    |
-    v
-EmployeeDatabase.java
-    |
-    v
+                    Main.java
+                       |
+                       v
+              EmployeeDatabase.java
+                       |
+                       v
+                 Employee.java
 Employee.java
-Employee.java
 
-Responsible for:
+Responsible for representing an employee.
 
-Employee properties
-Getters and setters
+Responsibilities include:
+
+Employee attributes
+Getters
+Setters
 Display methods
 EmployeeDatabase.java
 
-Responsible for:
+Responsible for the core application logic.
+
+Responsibilities include:
 
 Loading employee data
-Displaying records
+Displaying employee records
 Searching records
-Applying search criteria
+Filtering records
 Updating records
-Removing employees
-Managing reporting relationships
+Removing records
+Maintaining reporting relationships
 Main.java
 
-Responsible for:
+Responsible for application execution and user interaction.
+
+Responsibilities include:
 
 Starting the application
-Displaying the menu
+Displaying the main menu
 Reading user input
-Calling database operations
+Calling appropriate database operations
 Limitations
-No permanent database storage
-No file storage
-Data is reset when the application restarts
-Console-based interface only
-No authentication or user management
+Data is stored only in memory.
+No external database is connected.
+Data is lost when the application terminates.
+The application is console-based.
+There is no authentication system.
+There is no persistent file storage.
 Future Enhancements
 
-The application can be extended with:
+The project can be extended with:
 
-MySQL or PostgreSQL database integration
-Add new employee functionality
+MySQL or PostgreSQL integration
+Add Employee functionality
 Employee ID validation
-Sorting and pagination
-File-based data storage
-Login and authentication
-GUI or web interface
+Salary management
+Employee contact information
+Sorting and filtering enhancements
+File-based persistence
+Authentication and authorization
+Graphical user interface
+Web-based interface
 REST API integration
-Employee salary and contact information
-Department-wise employee reports
-How to Run
+Department-wise reporting
+Compilation and Execution
+
+Use the following commands from the project directory:
+
 javac *.java
 java Main
+Project Objective
+
+The objective of this project is to demonstrate practical implementation of:
+
+Java classes and objects
+Encapsulation
+Collections
+ArrayList
+Methods
+Loops
+Conditional statements
+Exception handling
+Console input
+Searching and filtering
+Record updating
+Record deletion
+Basic employee hierarchy management
 Author
 
-Mini Employee Database Project
+Mini Employee Database
 
-Developed as a Java Console Application for learning and demonstrating Core Java, collections, object-oriented programming, search/filter operations, and CRUD-style employee management.
+Java Console Application
